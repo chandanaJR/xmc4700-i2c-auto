@@ -200,7 +200,7 @@ def save_excel_report(results, port_name):
         row_num = header_row + idx
         row_values = [idx, r["test_name"], r["elf_file"], r["flag"], r["status"], r["duration_s"], r["log"]]
         for col_idx, val in enumerate(row_values, start=1):
-            cell = ws.cell(row=row_num, column=col_idx, value=val)
+            clean_val = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(val)) if isinstance(val, str) else val; cell = ws.cell(row=row_num, column=col_idx, value=clean_val)
             cell.border = border
             if col_idx in (1, 4, 5, 6):
                 cell.alignment = Alignment(horizontal="center", vertical="center")
@@ -262,3 +262,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
