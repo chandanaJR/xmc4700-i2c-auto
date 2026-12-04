@@ -20,7 +20,7 @@ BUILD_DIR   = os.path.join(REPO_ROOT, "build")
 REPORTS_DIR = os.path.join(SCRIPT_DIR, "reports")
 
 COM_PORT    = None          # Leave None to auto-detect J-Link COM port, or set e.g. "COM5"
-BAUD_RATE   = 115200        # Must match UART baud rate in src/uart.c
+BAUD_RATE   = 19200        # Must match UART baud rate in src/uart.c
 MCU_DEVICE  = "XMC4700-2048"
 JLINK_EXE   = "JLink.exe"   # Or full path e.g. r"C:\Program Files\SEGGER\JLink\JLink.exe"
 TIMEOUT_S   = 15.0          # Max seconds to wait per test binary
